@@ -1,6 +1,12 @@
 # cinema-booking-sys
 Cinema Booking system implemented in Go, to learn concurrency
 
+##TODOS
+
+- **Rooms**
+- **Seat**
+- Booking movie concurrency handling to prevent two or more users to book the same seat in the same room for a movie(for now i will not implement different hours for booking , the application will handle like they're at the same time each one of them)
+
 **Folder architechture** : 
 - ``cmd/``: 
   - **server/**: maing.go is the entry point of the golang backend
