@@ -1,17 +1,19 @@
 package main
 
 import (
-	"fmt"
 	"log"
-	"net/http"
 
 	"github.com/Leocanela279/cinema-booking-sys/internal/database"
 	"github.com/Leocanela279/cinema-booking-sys/internal/handlers"
 	"github.com/Leocanela279/cinema-booking-sys/internal/services"
 	"github.com/Leocanela279/cinema-booking-sys/internal/stores"
+	"github.com/gin-gonic/gin"
 )
 
 func main() {
+
+	//gin-gonic
+	router := gin.Default()
 
 	db, err := database.Connect()
 
@@ -27,18 +29,22 @@ func main() {
 		log.Fatal(err)
 	}
 
-	mux := http.NewServeMux()
+	// net/http
+	//mux := http.NewServeMux()
+
+	/*mux.HandleFunc("POST /movies", movieHandler.CreateMovie)
+	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, "ok")
+	})
+	http.ListenAndServe(":3000", mux)*/
 
 	movieStore := stores.NewMovieStore(db)
 	movieService := services.NewMovieService(movieStore)
 	movieHandler := handlers.NewMovieHandler(movieService)
 
-	mux.HandleFunc("POST /movies", movieHandler.CreateMovie)
-	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprint(w, "ok")
-	})
+	router.POST("/movies", movieHandler.CreateMovie)
+	router.GET("/movies", movieHandler.GetAllMovies)
+	router.GET("/movies/:id", movieHandler.GetByID)
 
-	fmt.Println("server running on port 3000")
-	http.ListenAndServe(":3000", mux)
-
+	router.Run(":3000")
 }

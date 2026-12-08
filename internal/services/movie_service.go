@@ -1,8 +1,6 @@
 package services
 
 import (
-	"errors"
-
 	"github.com/Leocanela279/cinema-booking-sys/internal/models"
 	"github.com/Leocanela279/cinema-booking-sys/internal/stores"
 )
@@ -18,19 +16,15 @@ func NewMovieService(store *stores.MovieStore) *MovieService {
 }
 
 func (m *MovieService) CreateMovieService(movie models.Movie) (models.Movie, error) {
+	return m.store.CreateMovieStore(movie)
+}
 
-	if movie.Name == "" {
-		return models.Movie{}, errors.New("movie name is required")
-	}
+func (m *MovieService) GetAllMoviesService() ([]models.Movie, error) {
 
-	//TODO
-	/*if movie.Description == "" {
-	return models.Movie{}, errors.New("movie description is required")
-	}*/
+	return m.store.GetAllMoviesStore()
+}
 
-	if movie.Duration < 0 {
-		return models.Movie{}, errors.New("duration must be a positive value")
-	}
+func (m *MovieService) GetByIDService(id int64) (models.Movie, error) {
 
-	return movie, nil
+	return m.store.GetByIDStore(id)
 }
